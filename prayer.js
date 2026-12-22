@@ -149,7 +149,8 @@ function fmtMinutes(min) {
   const mm = v % 60;
   const ampm = h < 12 ? 'ص' : 'م';
   const h12 = h % 12 === 0 ? 12 : h % 12;
-  return `${AR(h12)}:${AR(String(mm).padStart(2, '0'))} ${ampm}`;
+  // Latin digits for times: Arabic-Indic ٥ and ٠ are hard to tell apart at a glance
+  return `${h12}:${String(mm).padStart(2, '0')} ${ampm}`;
 }
 
 function timesFor(date, cityOverride) {
