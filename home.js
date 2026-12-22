@@ -12,7 +12,7 @@ async function viewHome(root) {
 
   root.innerHTML = `
     <div class="topbar">
-      <div class="brand"><div class="brand-mark">ونس</div>
+      <div class="brand"><div class="brand-mark"><img src="icon-192.png" alt="ونس" width="40" height="40"></div>
         <div class="brand-text"><b>${greeting()}</b><span>${longDate(now)} · ${hijri(now)}</span></div>
       </div>
       <span class="spacer"></span>
