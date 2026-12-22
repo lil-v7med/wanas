@@ -21,9 +21,9 @@ async function viewAzkar(root) {
   catch { $('#azlist').innerHTML = `<div style="padding:16px" class="muted small">تعذّر تحميل الأذكار.</div>`; return; }
   const paint = (q = '') => {
     const cats = data.cats.filter((c) => !q || norm(c.name).includes(norm(q)) || c.items.some((it) => norm(it.t).includes(norm(q))));
-    $('#azlist').innerHTML = cats.map((c) => `
+    $('#azlist').innerHTML = cats.map((c, i) => `
       <a class="list-item" href="#/azkar/${c.id}">
-        <span class="num-badge">${AR(c.items.length)}</span>
+        <span class="num-badge">${AR(data.cats.indexOf(c) + 1)}</span>
         <span class="grow"><span class="t">${esc(c.name)}</span><span class="s">${AR(c.items.length)} ذكر</span></span>
         <span class="chev">${ICON.chev}</span>
       </a>`).join('') || `<div style="padding:16px" class="muted small">لا توجد نتائج</div>`;
