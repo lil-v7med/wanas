@@ -160,7 +160,7 @@ function renderNav(active) {
     (t) => `<a href="${t.href}" data-tab="${t.id}" ${active === t.id ? 'aria-current="page"' : ''}>${ICON[t.icon]}<span>${t.label}</span></a>`
   ).join('');
   $('#tabbar').innerHTML = items;
-  $('#rail').innerHTML = `<div class="brand"><div class="brand-mark">ونس</div><div class="brand-text"><b>ونس</b><span>القرآن والأذكار والصلاة</span></div></div>
+  $('#rail').innerHTML = `<div class="brand"><div class="brand-mark"><img src="icon-192.png" alt="ونس" width="40" height="40"></div><div class="brand-text"><b>ونس</b><span>القرآن والأذكار والصلاة</span></div></div>
     <nav>${items}</nav>
     <div class="rail-foot">مجاني · بلا إعلانات · بلا حسابات</div>`;
 }
