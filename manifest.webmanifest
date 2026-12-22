@@ -1,0 +1,20 @@
+{
+  "name": "ونس — القرآن والأذكار والصلاة",
+  "short_name": "ونس",
+  "description": "مصحف كامل يعمل بدون إنترنت، أذكار حصن المسلم بعدّاد، مواقيت الصلاة والقبلة، والأربعون النووية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f6f2e7",
+  "theme_color": "#0e3b2e",
+  "categories": ["books", "lifestyle", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
