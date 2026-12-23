@@ -1,5 +1,5 @@
 /* ونس — service worker: offline shell + content cache */
-const VERSION = 'wanas-v2';
+const VERSION = 'wanas-v3';
 const SHELL = [
   './',
   'index.html',
@@ -11,6 +11,7 @@ const SHELL = [
   'home.js',
   'prayer-view.js',
   'more.js',
+  'analytics.js',
   'boot.js',
   'manifest.webmanifest',
   'icon-192.png',
