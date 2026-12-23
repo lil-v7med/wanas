@@ -1627,3 +1627,54 @@ input[type="range"] {
 .quran-snippet {
   line-height: 2.15;
 }
+
+/* ==========================================================================
+   قارئ المصحف: نص متصل مبرَّر بعلامة آية داخل السطر (بدل بلوك لكل آية)
+   ========================================================================== */
+.ayahs-flow {
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 2.15;
+  word-spacing: 0.015em;
+  text-wrap: pretty;
+}
+
+.ayah-token {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ayah-token:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.ayah-token.is-playing {
+  background-color: var(--gold-container);
+  box-shadow: 0 0 0 3px var(--gold-container);
+}
+
+.ayah-marker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.18em;
+  height: 1.18em;
+  margin: 0 0.12em;
+  vertical-align: -0.18em;
+}
+
+.ayah-num {
+  font-size: 0.5em;
+  line-height: 1;
+}

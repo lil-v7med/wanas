@@ -1,5 +1,5 @@
 /* ونس — service worker: offline shell + content cache (network-first للكود والصفحة) */
-const VERSION = 'wanas-v8';
+const VERSION = 'wanas-v9';
 const SHELL = [
   './',
   'index.html',

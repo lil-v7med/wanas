@@ -469,16 +469,7 @@ function renderSura(arg, params) {
   $('#btn-next-sura').disabled = n >= q.suras.length;
 
   $('#reader-ayahs').innerHTML = sura.ayahs.map((ay, i) => `
-    <button type="button" class="ayah-token" data-ayah-no="${i + 1}">
-      <span class="ayah-text">${esc(ay.t)}</span>
-      <span class="ayah-marker" aria-label="الآية ${AR(i + 1)}">
-        <svg viewBox="0 0 36 36" class="khatam-svg" aria-hidden="true">
-          <rect x="6" y="6" width="24" height="24" rx="2" />
-          <rect x="6" y="6" width="24" height="24" rx="2" transform="rotate(45 18 18)" />
-        </svg>
-        <span class="ayah-num">${AR(i + 1)}</span>
-      </span>
-    </button>`).join(' ');
+    <span class="ayah-token" role="button" tabindex="0" data-ayah-no="${i + 1}"><span class="ayah-text">${esc(ay.t)}</span><span class="ayah-marker" aria-label="الآية ${AR(i + 1)}"><svg viewBox="0 0 36 36" class="khatam-svg" aria-hidden="true"><rect x="6" y="6" width="24" height="24" rx="2" /><rect x="6" y="6" width="24" height="24" rx="2" transform="rotate(45 18 18)" /></svg><span class="ayah-num">${AR(i + 1)}</span></span></span>`).join(' ');
 
   renderPlayer();
 
@@ -1378,6 +1369,13 @@ function bindEvents() {
   const readerBookmark = $('#btn-reader-bookmark');
   if (readerBookmark) readerBookmark.onclick = () => toggleBookmark(state.currentSura || 1, 1);
   const ayahs = $('#reader-ayahs');
+  if (ayahs) ayahs.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const tok = e.target.closest('.ayah-token');
+    if (!tok) return;
+    e.preventDefault();
+    tok.click();
+  });
   if (ayahs) ayahs.addEventListener('click', (e) => {
     const tok = e.target.closest('.ayah-token');
     if (!tok) return;
