@@ -148,6 +148,7 @@ function viewInstall(root) {
     <div class="card" style="margin-top:12px">
       <b style="font-size:15px">أندرويد (كروم)</b>
       <p class="muted small" style="margin-top:8px">افتح القائمة (⋮) ثم <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</p>
+      <a class="btn sm" data-ga="download_apk" style="margin-top:10px;display:inline-block" href="https://github.com/lil-v7med/wanas-releases/releases/latest/download/wanas.apk" rel="noopener">تحميل نسخة أندرويد (APK)</a>
     </div>
     <div class="card" style="margin-top:12px">
       <b style="font-size:15px">الكمبيوتر</b>
