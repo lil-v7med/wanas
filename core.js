@@ -142,6 +142,9 @@ function icons() {
     copy: s('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"/>'),
     info: s('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 8h.01"/>'),
     pin: s('<path d="M12 21s6-5.6 6-10a6 6 0 1 0-12 0c0 4.4 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/>'),
+    bed: s('<path d="M3 18v-7h18v7"/><path d="M3 18v2"/><path d="M21 18v2"/><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/>'),
+    stories: s('<path d="M12 6.5C10.5 5 8 4.5 5 4.5v13c3 0 5.5.5 7 2"/><path d="M12 6.5C13.5 5 16 4.5 19 4.5v13c-3 0-5.5.5-7 2"/>'),
+    tap: s('<circle cx="12" cy="12" r="4"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/>'),
   };
 }
 const ICON = icons();
@@ -149,19 +152,29 @@ const ICON = icons();
 /* ---------- navigation ---------- */
 const TABS = [
   { id: 'home', label: 'الرئيسية', icon: 'home', href: '#/' },
-  { id: 'quran', label: 'المصحف', icon: 'book', href: '#/quran' },
+  { id: 'quran', label: 'القرآن', icon: 'book', href: '#/quran' },
   { id: 'azkar', label: 'الأذكار', icon: 'beads', href: '#/azkar' },
-  { id: 'prayer', label: 'الصلاة', icon: 'clock', href: '#/prayer' },
+  { id: 'hadith', label: 'الأحاديث', icon: 'stories', href: '#/hadith' },
   { id: 'more', label: 'المزيد', icon: 'grid', href: '#/more' },
+];
+/* على الشاشات الكبيرة تظهر كل الأقسام في القائمة الجانبية (مثل التطبيق) */
+const RAIL_TABS = [
+  TABS[0], TABS[1], TABS[2], TABS[3],
+  { id: 'prayer', label: 'الصلاة والقبلة', icon: 'compass', href: '#/prayer' },
+  { id: 'tasbeeh', label: 'التسبيح', icon: 'tap', href: '#/tasbeeh' },
+  TABS[4],
 ];
 
 function renderNav(active) {
   const items = TABS.map(
     (t) => `<a href="${t.href}" data-tab="${t.id}" ${active === t.id ? 'aria-current="page"' : ''}>${ICON[t.icon]}<span>${t.label}</span></a>`
   ).join('');
+  const railItems = RAIL_TABS.map(
+    (t) => `<a href="${t.href}" data-tab="${t.id}" ${active === t.id ? 'aria-current="page"' : ''}>${ICON[t.icon]}<span>${t.label}</span></a>`
+  ).join('');
   $('#tabbar').innerHTML = items;
   $('#rail').innerHTML = `<div class="brand"><div class="brand-mark"><img src="icon-192.png" alt="ونس" width="40" height="40"></div><div class="brand-text"><b>ونس</b><span>القرآن والأذكار والصلاة</span></div></div>
-    <nav>${items}</nav>
+    <nav>${railItems}</nav>
     <div class="rail-foot">مجاني · بلا إعلانات · بلا حسابات</div>`;
 }
 
@@ -174,7 +187,7 @@ function route() {
   closeSheet();
   view.scrollTop = 0;
   window.scrollTo({ top: 0 });
-  const map = { home: 'home', quran: 'quran', sura: 'quran', azkar: 'azkar', prayer: 'prayer', hadith: 'more', more: 'more', bookmarks: 'more', khatma: 'more', tasbeeh: 'more', settings: 'more', qibla: 'prayer', duas: 'more', names: 'more', nawawi: 'more', install: 'more' };
+  const map = { home: 'home', quran: 'quran', sura: 'quran', azkar: 'azkar', prayer: 'prayer', hadith: 'hadith', more: 'more', bookmarks: 'more', khatma: 'more', tasbeeh: 'tasbeeh', settings: 'more', qibla: 'prayer', duas: 'more', names: 'more', nawawi: 'more', install: 'more' };
   renderNav(map[seg] || 'home');
   const render = window.ROUTES && window.ROUTES[seg];
   if (render) render(view, arg);

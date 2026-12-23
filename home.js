@@ -1,4 +1,4 @@
-/* ونس — home screen */
+/* ونس — home screen (نفس ترتيب شاشة التطبيق) */
 'use strict';
 
 async function viewHome(root) {
@@ -9,63 +9,79 @@ async function viewHome(root) {
   const su = lr ? suraByNum(lr.s) : null;
   const doneCount = (state.khatma.done || []).length;
   const aod = await ayahOfDay();
+  const strip = PRAYERS.filter((p) => p.id !== 'sunrise').map((p) => `
+      <div class="t${np.id === p.id ? ' on' : ''}"><b>${fmtMinutes(t[p.id])}</b>${p.name}</div>`).join('');
 
   root.innerHTML = `
-    <div class="topbar">
-      <div class="brand"><div class="brand-mark"><img src="icon-192.png" alt="ونس" width="40" height="40"></div>
-        <div class="brand-text"><b>${greeting()}</b><span>${longDate(now)} · ${hijri(now)}</span></div>
+    <header class="app-header">
+      <div class="row between">
+        <div class="brand">
+          <div class="brand-mark"><img src="icon-192.png" alt="ونس" width="38" height="38"></div>
+          <div class="brand-text"><b>${greeting()}</b><span>${longDate(now)} · ${hijri(now)}</span></div>
+        </div>
+        <button class="icon-btn" id="theme-toggle" aria-label="الوضع الليلي">${ICON.moon}</button>
       </div>
-      <span class="spacer"></span>
-      <button class="icon-btn" id="theme-toggle" aria-label="الوضع الليلي">${ICON.moon}</button>
-    </div>
+    </header>
 
     <section class="hero">
-      <div class="eyebrow">الصلاة القادمة</div>
-      <h1>${esc(np.name)}</h1>
+      <div class="row between">
+        <span class="eyebrow">${ICON.clock.replace('<svg', '<svg style="width:14px;height:14px"')} الصلاة القادمة${np.tomorrow ? ' · غدًا' : ''}</span>
+        <span class="loc" style="margin:0">${ICON.pin.replace('<svg', '<svg style="width:13px;height:13px"')} ${esc(state.settings.city.name)}</span>
+      </div>
+      <h1 style="margin-top:6px">${esc(np.name)}</h1>
       <div class="time">${fmtMinutes(np.minutes)}</div>
       <div class="countdown" id="cd">${humanDuration(np.at - now)}</div>
-      <div class="loc">${ICON.pin.replace('<svg', '<svg style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8"')} ${esc(state.settings.city.name)}${np.tomorrow ? ' · غدًا' : ''}</div>
+      <div class="times">${strip}</div>
       <div class="hero-actions">
         <button id="open-prayer">مواقيت اليوم</button>
-        <button id="open-qibla">اتجاه القبلة</button>
+        <button id="open-qibla">القبلة</button>
         <button id="open-adhan">الأذان</button>
       </div>
     </section>
 
-    <div class="section-title"><h2>متابعة</h2></div>
-    ${su ? `<a class="card" href="#/sura/${lr.s}?a=${lr.a}" style="display:block;text-decoration:none;color:inherit">
-        <div class="row between"><span class="eyebrow">أكمل من حيث توقفت</span><span class="small" style="color:var(--green-3)">متابعة ›</span></div>
-        <div class="row" style="margin-top:8px">
-          <span class="num-badge orn">${AR(lr.s)}</span>
-          <div class="grow"><b style="font-size:15.5px">سورة ${esc(su.name)}</b><div class="muted tiny">الآية ${AR(lr.a)} · ${AR(su.ayahs.length)} آية</div></div>
-        </div>
-      </a>` : `<div class="card"><p class="muted small">ابدأ القراءة من المصحف، وسيحفظ «ونس» موضعك تلقائيًا.</p>
-        <a class="btn sm" href="#/quran" style="margin-top:10px">افتح المصحف</a></div>`}
-
-    <div class="section-title"><h2>أدواتك اليومية</h2></div>
+    <div class="section-title"><h2>أذكار اليوم</h2><a class="more" href="#/azkar">كل الأذكار ›</a></div>
     <div class="quick">
-      <a href="#/quran">${`<span class="ico">${ICON.book}</span>`}المصحف</a>
-      <a href="#/azkar">${`<span class="ico">${ICON.beads}</span>`}الأذكار</a>
-      <a href="#/duas">${`<span class="ico">${ICON.moon}</span>`}الأدعية</a>
-      <a href="#/qibla">${`<span class="ico">${ICON.compass}</span>`}القبلة</a>
-      <a href="#/hadith">${`<span class="ico">${ICON.book}</span>`}الأحاديث</a>
-      <a href="#/names">${`<span class="ico">${ICON.star}</span>`}الأسماء</a>
-      <a href="#/khatma">${`<span class="ico">${ICON.check}</span>`}الختمة</a>
+      <a href="#/azkar/morning"><span class="ico">${ICON.sun}</span>أذكار الصباح</a>
+      <a href="#/azkar/evening"><span class="ico">${ICON.moon}</span>أذكار المساء</a>
+      <a href="#/azkar/sleep"><span class="ico">${ICON.bed}</span>أذكار النوم</a>
     </div>
 
-    <div class="section-title"><h2>آية اليوم</h2><a class="more" href="#/sura/${aod.s}?a=${aod.a}">اقرأ السياق</a></div>
+    <div class="section-title"><h2>القرآن والختمة</h2><a class="more" href="#/khatma">الختمة ›</a></div>
+    <a class="card" href="${su ? `#/sura/${lr.s}?a=${lr.a}` : '#/quran'}" style="display:block;color:inherit">
+      <div class="row between">
+        <div class="row" style="gap:10px;min-width:0">
+          ${su ? `<span class="num-badge orn">${AR(lr.s)}</span>` : `<span class="ico" style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary)">${ICON.book}</span>`}
+          <div class="grow" style="min-width:0">
+            <div style="font-family:var(--serif);font-size:17px;font-weight:700">${su ? 'سورة ' + esc(su.name) : 'ابدأ القراءة'}</div>
+            <div class="muted tiny">${su ? `الآية ${AR(lr.a)} · ${AR(su.ayahs.length)} آية` : 'المصحف كامل يعمل بدون إنترنت'}</div>
+          </div>
+        </div>
+        <span class="btn sm">${su ? 'أكمل' : 'افتح'}</span>
+      </div>
+      <div class="row between" style="margin-top:12px"><span class="muted tiny">الختمة</span><span class="muted tiny">${AR(doneCount)} من ١١٤ سورة</span></div>
+      <div class="progress" style="margin-top:6px"><i style="width:${(doneCount / 114) * 100}%"></i></div>
+    </a>
+
+    <div class="section-title"><h2>آية اليوم</h2><a class="more" href="#/sura/${aod.s}?a=${aod.a}">السياق ›</a></div>
     <div class="card" id="aod">
-      <p class="tafsir" style="font-family:'Amiri Quran',serif;font-size:21px;line-height:2.15;color:var(--ink)">${esc(aod.text)}</p>
+      <p style="font-family:var(--quran);font-size:21px;line-height:2.1;color:var(--ink)">${esc(aod.text)}</p>
       <div class="row between" style="margin-top:10px">
-        <span class="muted small">${esc(aod.label)}</span>
+        <span class="muted tiny">${esc(aod.label)}</span>
         <button class="btn ghost sm" id="aod-tafsir">التفسير</button>
       </div>
     </div>
 
-    <div class="section-title"><h2>الختمة</h2><a class="more" href="#/khatma">التفاصيل</a></div>
-    <div class="card">
-      <div class="row between"><span class="small">${AR(doneCount)} من ١١٤ سورة</span><span class="muted tiny">${Math.round((doneCount / 114) * 100)}%</span></div>
-      <div class="progress" style="margin-top:10px"><i style="width:${(doneCount / 114) * 100}%"></i></div>
+    <div class="section-title"><h2>أدواتك</h2></div>
+    <div class="quick">
+      <a href="#/quran"><span class="ico">${ICON.book}</span>القرآن</a>
+      <a href="#/hadith"><span class="ico">${ICON.stories}</span>الأحاديث</a>
+      <a href="#/tasbeeh"><span class="ico">${ICON.tap}</span>التسبيح</a>
+      <a href="#/duas"><span class="ico">${ICON.moon}</span>الأدعية</a>
+      <a href="#/names"><span class="ico">${ICON.star}</span>الأسماء</a>
+      <a href="#/nawawi"><span class="ico">${ICON.stories}</span>النووية</a>
+      <a href="#/qibla"><span class="ico">${ICON.compass}</span>القبلة</a>
+      <a href="#/bookmarks"><span class="ico">${ICON.bookmark}</span>العلامات</a>
+      <a href="#/more"><span class="ico">${ICON.grid}</span>المزيد</a>
     </div>
 
     <p class="footer-note">ونس · مجاني بلا إعلانات ولا حسابات<br>يعمل دون إنترنت بعد أول زيارة</p>`;
@@ -88,7 +104,7 @@ async function viewHome(root) {
   $('#open-prayer')?.addEventListener('click', () => { location.hash = '#/prayer'; });
   $('#open-qibla')?.addEventListener('click', () => { location.hash = '#/qibla'; });
   $('#open-adhan')?.addEventListener('click', playAdhan);
-  $('#aod-tafsir')?.addEventListener('click', () => ayahSheet(aod.s, aod.a, aod.text));
+  $('#aod-tafsir')?.addEventListener('click', (e) => { e.stopPropagation(); ayahSheet(aod.s, aod.a, aod.text); });
   $('#aod')?.addEventListener('click', (e) => {
     if (e.target.id === 'aod-tafsir') return;
     location.hash = `#/sura/${aod.s}?a=${aod.a}`;

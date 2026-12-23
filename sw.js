@@ -1,9 +1,12 @@
 /* ونس — service worker: offline shell + content cache */
-const VERSION = 'wanas-v4';
+const VERSION = 'wanas-v5';
 const SHELL = [
   './',
   'index.html',
   'app.css',
+  'amiri-amiri-400.woff2',
+  'amiri-amiri-700.woff2',
+  'amiri-amiri-quran-400.woff2',
   'core.js',
   'prayer.js',
   'quran.js',
