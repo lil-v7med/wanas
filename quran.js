@@ -2,7 +2,7 @@
 'use strict';
 
 const RECITERS = [
-  { id: 'Minshawi_Murattal_128kbps', name: 'المنشاوي (مرتل)' },
+  { id: 'Minshawy_Murattal_128kbps', name: 'المنشاوي (مرتل)' },
   { id: 'Husary_128kbps', name: 'الحصري' },
   { id: 'Abdul_Basit_Murattal_192kbps', name: 'عبد الباسط (مرتل)' },
   { id: 'Alafasy_128kbps', name: 'مشاري العفاسي' },
@@ -217,7 +217,9 @@ function ayahSheet(s, a, text, tafsirText) {
 const AUDIO = { el: null, s: null, a: null, playing: false };
 function ayahUrl(s, a) {
   const pad = (x, n) => String(x).padStart(n, '0');
-  return `https://everyayah.com/data/${state.settings.reciter}/${pad(s, 3)}${pad(a, 3)}.mp3`;
+  const known = RECITERS.some((r) => r.id === state.settings.reciter);
+  const rec = known ? state.settings.reciter : 'Minshawy_Murattal_128kbps';
+  return `https://everyayah.com/data/${rec}/${pad(s, 3)}${pad(a, 3)}.mp3`;
 }
 function playAyah(s, a) {
   if (!AUDIO.el) {

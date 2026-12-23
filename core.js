@@ -15,7 +15,7 @@ const DEFAULTS = {
     city: { name: 'القاهرة', country: 'مصر', lat: 30.0444, lng: 31.2357, tz: 'Africa/Cairo' },
     method: 'egypt',
     asr: 'shafi',
-    reciter: 'Minshawi_Murattal_128kbps',
+    reciter: 'Minshawy_Murattal_128kbps',
     adhanOn: true,
     notify: false,
     tafsirOffline: false,
@@ -30,6 +30,8 @@ const DEFAULTS = {
 };
 
 let state = loadState();
+/* ترحيل: اسم مجلد القارئ الافتراضي كان مكتوبًا خطأً في النسخ السابقة (404) */
+if (state.settings.reciter === 'Minshawi_Murattal_128kbps') state.settings.reciter = 'Minshawy_Murattal_128kbps';
 
 function loadState() {
   try {
