@@ -174,7 +174,7 @@ function route() {
   closeSheet();
   view.scrollTop = 0;
   window.scrollTo({ top: 0 });
-  const map = { home: 'home', quran: 'quran', sura: 'quran', azkar: 'azkar', prayer: 'prayer', hadith: 'more', more: 'more', bookmarks: 'more', khatma: 'more', tasbeeh: 'more', settings: 'more', qibla: 'prayer' };
+  const map = { home: 'home', quran: 'quran', sura: 'quran', azkar: 'azkar', prayer: 'prayer', hadith: 'more', more: 'more', bookmarks: 'more', khatma: 'more', tasbeeh: 'more', settings: 'more', qibla: 'prayer', duas: 'more', names: 'more', nawawi: 'more', install: 'more' };
   renderNav(map[seg] || 'home');
   const render = window.ROUTES && window.ROUTES[seg];
   if (render) render(view, arg);
