@@ -43,15 +43,17 @@ route();
 setInterval(prayerWatch, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) prayerWatch(); });
 
-// service worker
+// service worker — نسخة في رابط التسجيل حتى يُحدَّث أي متصفح عالق على نسخة قديمة
+const SW_URL = 'sw.js?v=6';
 if ('serviceWorker' in navigator) {
+  const hadController = !!navigator.serviceWorker.controller;
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register(SW_URL).then((reg) => reg.update().catch(() => {})).catch(() => {});
   });
-  let refreshed = false;
+  let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshed) return;
-    refreshed = true;
-    // a new shell took over; nothing to reload for a first install
+    if (reloaded || !hadController) return; // first install: no reload needed
+    reloaded = true;
+    location.reload();
   });
 }
