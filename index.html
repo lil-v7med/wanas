@@ -1,47 +1,585 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ونس — القرآن والأذكار والصلاة</title>
-<meta name="description" content="ونس: مصحف كامل يعمل بدون إنترنت، أذكار حصن المسلم بعدّاد، مواقيت الصلاة والقبلة، والأربعون النووية. مجاني بلا إعلانات ولا حسابات.">
-<meta name="theme-color" content="#1b2a4a">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png" sizes="192x192">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ونس">
-<meta name="format-detection" content="telephone=no">
-<link rel="stylesheet" href="app.css?v=6">
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E6PS40GLJS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-E6PS40GLJS', { send_page_view: false });
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ونس — المصحف والأذكار ومواقيت الصلاة</title>
+  <meta name="description" content="ونس: تطبيق إسلامي عربي مجاني بلا إعلانات ولا حسابات — المصحف كامل بالرسم العثماني، الأذكار، الأدعية، الأحاديث، الأربعون النووية، مواقيت الصلاة، والقبلة.">
+
+  <!-- إعدادات تطبيق الويب المثبت على آيفون (iOS Standalone PWA) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ونس">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#1B2A4A" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#18223A" media="(prefers-color-scheme: dark)">
+
+  <!-- ملف البيان المحلي لتثبيت التطبيق دون اعتماد على الشبكة -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="icon" href="./icon-192.png" sizes="192x192">
+  <link rel="stylesheet" href="./styles.css?v=7">
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E6PS40GLJS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-E6PS40GLJS', { send_page_view: false });
+  </script>
 </head>
 <body>
-<div class="app">
-  <aside class="rail" id="rail" aria-label="التنقل"></aside>
-  <main id="view" class="view" tabindex="-1"></main>
-  <nav class="tabbar" id="tabbar" aria-label="التنقل الرئيسي"></nav>
-  <div id="player" class="player" hidden></div>
-  <div id="sheet-root"></div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-</div>
-<noscript><p style="padding:2rem;font-family:sans-serif">يحتاج «ونس» إلى تفعيل الجافاسكربت لعرض المصحف والأذكار.</p></noscript>
-<script src="core.js?v=6"></script>
-<script src="prayer.js?v=6"></script>
-<script src="quran.js?v=6"></script>
-<script src="azkar.js?v=6"></script>
-<script src="home.js?v=6"></script>
-<script src="prayer-view.js?v=6"></script>
-<script src="more.js?v=6"></script>
-<script src="analytics.js?v=6"></script>
-<script src="boot.js?v=6"></script>
+  <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
+
+  <div class="app-shell">
+    <!-- القائمة الجانبية للكمبيوتر والأجهزة العريضة (>900px) على اليمين -->
+    <aside class="nav-rail" aria-label="التنقل الرئيسي">
+      <div class="nav-rail__brand">
+        <span class="khatam-badge khatam-badge--sm" aria-hidden="true">
+          <svg viewBox="0 0 40 40" class="khatam-svg">
+            <rect x="7" y="7" width="26" height="26" rx="2" />
+            <rect x="7" y="7" width="26" height="26" rx="2" transform="rotate(45 20 20)" />
+          </svg>
+          <span class="khatam-num">و</span>
+        </span>
+        <div>
+          <strong class="nav-rail__title">ونس</strong>
+          <span class="nav-rail__sub">رفيقك اليومي</span>
+        </div>
+      </div>
+
+      <nav class="nav-rail__list">
+        <button type="button" class="nav-item is-active" data-nav="home" aria-current="page">
+          <span class="nav-item__pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+          </span>
+          <span class="nav-item__label">الرئيسية</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="quran">
+          <span class="nav-item__pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
+          </span>
+          <span class="nav-item__label">القرآن</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="azkar">
+          <span class="nav-item__pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+          </span>
+          <span class="nav-item__label">الأذكار</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="hadith">
+          <span class="nav-item__pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2-1-1V6a2 2 0 0 1 2-2zM9 8h7M9 12h7"/></svg>
+          </span>
+          <span class="nav-item__label">الأحاديث</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="more">
+          <span class="nav-item__pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>
+          </span>
+          <span class="nav-item__label">المزيد</span>
+        </button>
+      </nav>
+
+      <div class="nav-rail__footer">
+        <button type="button" class="rail-theme-btn" data-action="toggle-theme" aria-label="تبديل المظهر الليلي والنهاري">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <span class="theme-label-text">سماء سمرقند</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- منطقة العرض الرئيسية -->
+    <main id="main-content" class="main-stage" tabindex="-1">
+
+      <!-- ١) الشاشة الرئيسية -->
+      <section id="screen-home" class="screen is-active" aria-labelledby="home-greeting">
+        <header class="screen-header">
+          <div class="screen-header__top">
+            <div>
+              <p class="header-kicker" id="home-dates">الأربعاء ٢٣ ديسمبر ٢٠٢٦ · ١٣ رجب ١٤٤٨ هـ</p>
+              <h1 class="header-title" id="home-greeting">السلام عليكم، طاب يومك بذكر الله</h1>
+            </div>
+            <button type="button" class="icon-btn icon-btn--header" data-action="toggle-theme" aria-label="تبديل الوضع الليلي">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="screen-body">
+          <!-- كارت الصلاة القادمة -->
+          <article class="card prayer-card" aria-label="الصلاة القادمة ومواقيت اليوم">
+            <div class="prayer-card__head">
+              <div class="prayer-card__title-wrap">
+                <span class="gold-icon-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <div>
+                  <span class="caption-text">الصلاة القادمة</span>
+                  <h2 class="prayer-card__name" id="next-prayer-name">العصر</h2>
+                </div>
+              </div>
+              <div class="prayer-card__time-col">
+                <strong class="prayer-card__time" id="next-prayer-time">٠٢:٤٤ م</strong>
+                <span class="countdown-pill" id="next-prayer-countdown">متبقي ٠٢ ساعة ٣٥ د</span>
+              </div>
+            </div>
+
+            <div class="prayers-strip" id="prayers-strip" role="list" aria-label="مواقيت الصلوات الخمس">
+              <div class="prayer-slot" role="listitem"><span class="prayer-slot__name">الفجر</span><strong class="prayer-slot__time">٠٥:١٦</strong></div>
+              <div class="prayer-slot" role="listitem"><span class="prayer-slot__name">الظهر</span><strong class="prayer-slot__time">١١:٥٨</strong></div>
+              <div class="prayer-slot is-next" role="listitem"><span class="prayer-slot__name">العصر</span><strong class="prayer-slot__time">٠٢:٤٤</strong></div>
+              <div class="prayer-slot" role="listitem"><span class="prayer-slot__name">المغرب</span><strong class="prayer-slot__time">٠٥:٠١</strong></div>
+              <div class="prayer-slot" role="listitem"><span class="prayer-slot__name">العشاء</span><strong class="prayer-slot__time">٠٦:٢٣</strong></div>
+            </div>
+
+            <div class="prayer-card__actions">
+              <button type="button" class="pill-btn" data-open-feature="prayers">مواقيت اليوم</button>
+              <button type="button" class="pill-btn" data-open-feature="qibla">القبلة</button>
+              <button type="button" class="pill-btn" data-open-feature="adhan">الأذان</button>
+            </div>
+          </article>
+
+          <!-- ثلاثة كروت أذكار سريعة -->
+          <section aria-labelledby="quick-azkar-heading">
+            <div class="section-head">
+              <h2 class="section-title" id="quick-azkar-heading">أذكار اليوم</h2>
+              <button type="button" class="text-link" data-nav-jump="azkar">عرض الكل</button>
+            </div>
+            <div class="quick-azkar-grid">
+              <button type="button" class="card quick-zikr-card" data-quick-zikr="morning">
+                <span class="quick-zikr-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M4.9 4.9l2.1 2.1M2 12h3M19 12h3M17 7l2.1-2.1M5 19h14"/></svg>
+                </span>
+                <strong class="quick-zikr-card__title">أذكار الصباح</strong>
+                <span class="caption-text">حصن يومك</span>
+              </button>
+
+              <button type="button" class="card quick-zikr-card" data-quick-zikr="evening">
+                <span class="quick-zikr-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 9V3M4.2 10.2l1.4 1.4M1 18h22M18.4 11.6l1.4-1.4"/></svg>
+                </span>
+                <strong class="quick-zikr-card__title">أذكار المساء</strong>
+                <span class="caption-text">سكينة وطمأنينة</span>
+              </button>
+
+              <button type="button" class="card quick-zikr-card" data-quick-zikr="sleep">
+                <span class="quick-zikr-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </span>
+                <strong class="quick-zikr-card__title">أذكار النوم</strong>
+                <span class="caption-text">ختام الليل</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- كارت أكمل من حيث توقفت وتقدم الختمة -->
+          <article class="card resume-card" aria-labelledby="resume-title">
+            <div class="resume-card__top">
+              <div>
+                <span class="caption-text">أكمل من حيث توقفت</span>
+                <h2 class="resume-card__title" id="resume-title">سورة الفاتحة · الآية ١</h2>
+              </div>
+              <button type="button" class="primary-btn" id="btn-resume-quran">متابعة القراءة</button>
+            </div>
+            <div class="khatma-progress">
+              <div class="khatma-progress__meta">
+                <span>تقدّم الختمة</span>
+                <strong id="home-khatma-percent">١٪ (١ من ١١٤ سورة)</strong>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1" id="home-khatma-bar-wrap">
+                <div class="progress-fill" id="home-khatma-bar" style="width: 1%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- كارت آية اليوم -->
+          <article class="card ayah-day-card" aria-labelledby="ayah-day-label">
+            <div class="ayah-day-card__head">
+              <span class="gold-tag" id="ayah-day-label">آية اليوم</span>
+              <span class="caption-text" id="ayah-day-ref">سورة الرعد · ٢٨</span>
+            </div>
+            <p class="quran-snippet" id="ayah-day-text">﴿الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p>
+            <div class="ayah-day-card__foot">
+              <button type="button" class="pill-btn" id="btn-ayah-day-tafsir">تفسير الآية</button>
+              <button type="button" class="text-link" id="btn-ayah-day-open">اقرأ في السورة</button>
+            </div>
+          </article>
+
+          <!-- شبكة الأدوات -->
+          <section aria-labelledby="tools-heading">
+            <div class="section-head">
+              <h2 class="section-title" id="tools-heading">أدوات ونس</h2>
+            </div>
+            <div class="tools-grid">
+              <button type="button" class="card tool-tile" data-nav-jump="quran">
+                <span class="tool-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2z"/></svg></span>
+                <span class="tool-tile__label">القرآن</span>
+              </button>
+
+              <button type="button" class="card tool-tile" data-nav-jump="hadith">
+                <span class="tool-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2-1-1V6a2 2 0 0 1 2-2z"/></svg></span>
+                <span class="tool-tile__label">الأحاديث</span>
+              </button>
+
+              <button type="button" class="card tool-tile" data-open-feature="tasbih">
+                <span class="tool-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="17.5" cy="8.5" r="2"/><circle cx="17.5" cy="15.5" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="6.5" cy="15.5" r="2"/><circle cx="6.5" cy="8.5" r="2"/></svg></span>
+                <span class="tool-tile__label">التسبيح</span>
+              </button>
+
+              <button type="button" class="card tool-tile" data-open-feature="duas">
+                <span class="tool-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11v-4a2 2 0 0 1 4 0v4M13 11v-4a2 2 0 0 1 4 0v4M5 13c0 4 3 7 7 7s7-3 7-7v-2H5z"/></svg></span>
+                <span class="tool-tile__label">الأدعية</span>
+              </button>
+
+              <button type="button" class="card tool-tile" data-open-feature="names">
+                <span class="tool-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2L20 9l-4 4 1 5.6L12 16l-5 2.6L8 13 4 9l5.6-.8z"/></svg></span>
+                <span class="tool-tile__label">الأسماء</span>
+              </button>
+
+              <button type="button" class="card tool-tile" data-open-feature="nawawi">
+                <span class="tool-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h4"/></svg></span>
+                <span class="tool-tile__label">النووية</span>
+              </button>
+
+              <button type="button" class="card tool-tile" data-open-feature="qibla">
+                <span class="tool-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15 9 13 15 9 13 11 7 15 9"/></svg></span>
+                <span class="tool-tile__label">القبلة</span>
+              </button>
+
+              <button type="button" class="card tool-tile" data-open-feature="bookmarks">
+                <span class="tool-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></span>
+                <span class="tool-tile__label">العلامات</span>
+              </button>
+
+              <button type="button" class="card tool-tile" data-nav-jump="more">
+                <span class="tool-tile__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></span>
+                <span class="tool-tile__label">المزيد</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ٢) فهرس المصحف -->
+      <section id="screen-quran" class="screen" aria-labelledby="quran-index-title" hidden>
+        <header class="screen-header">
+          <div class="screen-header__top">
+            <div>
+              <p class="header-kicker">بالرسم العثماني · ١١٤ سورة</p>
+              <h1 class="header-title" id="quran-index-title">المصحف الشريف</h1>
+            </div>
+          </div>
+          <div class="search-wrap">
+            <label class="sr-only" for="quran-search">ابحث عن سورة أو رقمها</label>
+            <input type="search" id="quran-search" class="search-input" placeholder="ابحث عن سورة (مثل: الكهف، يس، ٣٦)..." autocomplete="off">
+          </div>
+        </header>
+
+        <div class="screen-body">
+          <div class="segmented-chips" role="group" aria-label="تصفح المصحف حسب">
+            <button type="button" class="chip is-selected" data-quran-tab="suras" aria-pressed="true">السور</button>
+            <button type="button" class="chip" data-quran-tab="juz" aria-pressed="false">الأجزاء</button>
+            <button type="button" class="chip" data-quran-tab="pages" aria-pressed="false">الصفحات</button>
+          </div>
+
+          <div id="quran-index-list" class="list-stack" aria-live="polite">
+            <div class="card empty-state">جارٍ تحميل فهرس المصحف الشريف...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٣) قارئ السورة -->
+      <section id="screen-reader" class="screen screen--reader" aria-labelledby="reader-sura-name" hidden>
+        <header class="reader-header">
+          <button type="button" class="icon-btn" id="btn-reader-back" aria-label="الرجوع إلى فهرس المصحف">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+
+          <div class="reader-header__meta">
+            <h1 class="reader-header__title" id="reader-sura-name">سورة الفاتحة</h1>
+            <p class="reader-header__sub" id="reader-sura-sub">مكية · ٧ آية</p>
+          </div>
+
+          <div class="reader-header__actions">
+            <button type="button" class="icon-btn" id="btn-reader-play" aria-label="تشغيل التلاوة">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="btn-reader-bookmark" aria-label="حفظ علامة لهذه السورة">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="screen-body reader-body">
+          <article class="card mushaf-page" id="mushaf-page">
+            <p class="basmala" id="reader-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <div class="ayahs-flow" id="reader-ayahs" aria-live="polite">
+              <button type="button" class="ayah-token" data-ayah-index="0">
+                <span class="ayah-text">الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</span>
+                <span class="ayah-marker" aria-label="الآية ١">
+                  <svg viewBox="0 0 36 36" class="khatam-svg" aria-hidden="true">
+                    <rect x="6" y="6" width="24" height="24" rx="2" />
+                    <rect x="6" y="6" width="24" height="24" rx="2" transform="rotate(45 18 18)" />
+                  </svg>
+                  <span class="ayah-num">١</span>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <div class="reader-nav-footer">
+            <button type="button" class="pill-btn" id="btn-prev-sura">السورة السابقة</button>
+            <button type="button" class="pill-btn" id="btn-mark-sura-read">إتمام قراءة السورة</button>
+            <button type="button" class="pill-btn" id="btn-next-sura">السورة التالية</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٤) الأذكار -->
+      <section id="screen-azkar" class="screen" aria-labelledby="azkar-title" hidden>
+        <header class="screen-header">
+          <div class="screen-header__top">
+            <div class="header-with-back">
+              <button type="button" class="icon-btn icon-btn--header" id="btn-azkar-back" aria-label="العودة إلى أقسام الأذكار" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+              <div>
+                <p class="header-kicker" id="azkar-kicker">حصن المسلم</p>
+                <h1 class="header-title" id="azkar-title">الأذكار اليومية</h1>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="screen-body">
+          <!-- قائمة الأقسام -->
+          <div id="azkar-cats-view" class="list-stack">
+            <div class="card empty-state">جارٍ تحميل أقسام الأذكار...</div>
+          </div>
+
+          <!-- عرض الذكر مع العداد الكبير -->
+          <div id="azkar-detail-view" hidden>
+            <div class="azkar-progress-bar">
+              <span id="zikr-step-label">الذكر ١ من ١٠</span>
+              <span id="zikr-done-count" class="gold-tag">المكتمل: ٠</span>
+            </div>
+
+            <article class="card zikr-reader-card">
+              <p class="zikr-reader-card__text" id="zikr-text">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</p>
+              <p class="zikr-reader-card__fadl" id="zikr-fadl"></p>
+              <p class="zikr-reader-card__source" id="zikr-source"></p>
+
+              <div class="zikr-counter-area">
+                <button type="button" class="zikr-big-counter" id="btn-zikr-count" aria-label="اضغط للتكرار">
+                  <span class="zikr-big-counter__num" id="zikr-remaining">٣</span>
+                  <span class="zikr-big-counter__hint" id="zikr-counter-hint">المتبقي من ٣</span>
+                </button>
+                <span class="zikr-done-badge" id="zikr-done-badge" hidden>تم</span>
+              </div>
+
+              <div class="zikr-nav-row">
+                <button type="button" class="pill-btn" id="btn-zikr-prev">السابق</button>
+                <button type="button" class="pill-btn" id="btn-zikr-reset">إعادة</button>
+                <button type="button" class="pill-btn" id="btn-zikr-next">التالي</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٥) الأحاديث -->
+      <section id="screen-hadith" class="screen" aria-labelledby="hadith-title" hidden>
+        <header class="screen-header">
+          <div class="screen-header__top">
+            <div>
+              <p class="header-kicker">من جوامع الكلم</p>
+              <h1 class="header-title" id="hadith-title">الأحاديث النبوية</h1>
+            </div>
+          </div>
+        </header>
+
+        <div class="screen-body">
+          <div class="chips-scroll" id="hadith-cats" role="group" aria-label="تصنيفات الأحاديث"></div>
+          <div class="list-stack" id="hadith-list">
+            <div class="card empty-state">جارٍ تحميل الأحاديث النبوية...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٦) المزيد -->
+      <section id="screen-more" class="screen" aria-labelledby="more-title" hidden>
+        <header class="screen-header">
+          <div class="screen-header__top">
+            <div>
+              <p class="header-kicker">الأدوات والإعدادات</p>
+              <h1 class="header-title" id="more-title">المزيد</h1>
+            </div>
+          </div>
+        </header>
+
+        <div class="screen-body">
+          <div class="card menu-list" role="list">
+            <button type="button" class="menu-row" data-open-feature="bookmarks" role="listitem">
+              <span class="menu-row__main"><strong>العلامات المرجعية</strong><span class="caption-text">الآيات والسور المحفوظة</span></span>
+              <span class="menu-row__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-feature="khatma" role="listitem">
+              <span class="menu-row__main"><strong>تقدّم الختمة</strong><span class="caption-text">متابعة السور المقروءة</span></span>
+              <span class="menu-row__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-feature="tasbih" role="listitem">
+              <span class="menu-row__main"><strong>عدّاد التسبيح</strong><span class="caption-text">المسبحة الإلكترونية اليومية</span></span>
+              <span class="menu-row__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-feature="duas" role="listitem">
+              <span class="menu-row__main"><strong>الأدعية المأثورة</strong><span class="caption-text">أدعية من الكتاب والسنة</span></span>
+              <span class="menu-row__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-feature="names" role="listitem">
+              <span class="menu-row__main"><strong>أسماء الله الحسنى</strong><span class="caption-text">٩٩ اسمًا ومعانيها</span></span>
+              <span class="menu-row__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-feature="nawawi" role="listitem">
+              <span class="menu-row__main"><strong>الأربعون النووية</strong><span class="caption-text">أحاديث الإمام النووي</span></span>
+              <span class="menu-row__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-feature="settings" role="listitem">
+              <span class="menu-row__main"><strong>الإعدادات</strong><span class="caption-text">المظهر، القارئ، وحساب المواقيت</span></span>
+              <span class="menu-row__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-feature="install" role="listitem">
+              <span class="menu-row__main"><strong>تثبيت التطبيق على الآيفون</strong><span class="caption-text">العمل دون إنترنت من الشاشة الرئيسية</span></span>
+              <span class="menu-row__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            </button>
+
+            <button type="button" class="menu-row" data-open-feature="privacy" role="listitem">
+              <span class="menu-row__main"><strong>الخصوصية</strong><span class="caption-text">بلا حسابات ولا إعلانات ولا تتبع شخصي</span></span>
+              <span class="menu-row__chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- شاشة فرعية موحدة للأدوات (التسبيح، الأدعية، الأسماء، النووية، القبلة، المواقيت، العلامات، الختمة، الإعدادات، التثبيت، الخصوصية) -->
+      <section id="screen-feature" class="screen" aria-labelledby="feature-title" hidden>
+        <header class="screen-header">
+          <div class="screen-header__top">
+            <div class="header-with-back">
+              <button type="button" class="icon-btn icon-btn--header" id="btn-feature-back" aria-label="رجوع">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+              <div>
+                <p class="header-kicker" id="feature-kicker">أداة</p>
+                <h1 class="header-title" id="feature-title">التسبيح</h1>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="screen-body" id="feature-body"></div>
+      </section>
+
+    </main>
+
+    <!-- شريط المشغّل الصوتي أعلى شريط التبويبات -->
+    <section class="audio-player" id="audio-player" aria-label="مشغل التلاوة" hidden>
+      <div class="audio-player__info">
+        <strong class="audio-player__title" id="player-title">سورة الفاتحة · آية ١</strong>
+        <button type="button" class="audio-player__reciter" id="btn-cycle-reciter" aria-label="تغيير القارئ">
+          القارئ: <span id="player-reciter-name">مشاري راشد العفاسي</span>
+        </button>
+      </div>
+
+      <div class="audio-player__controls">
+        <button type="button" class="icon-btn" id="btn-player-prev" aria-label="الآية السابقة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="10 6 18 12 10 18 10 6"/><line x1="6" y1="6" x2="6" y2="18"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn icon-btn--primary" id="btn-player-toggle" aria-label="تشغيل أو إيقاف">
+          <svg viewBox="0 0 24 24" id="player-toggle-icon" aria-hidden="true"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-player-next" aria-label="الآية التالية">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="14 6 6 12 14 18 14 6"/><line x1="18" y1="6" x2="18" y2="18"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-player-close" aria-label="إغلاق المشغل">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- شريط التبويبات السفلي بأسلوب Material 3 (يظهر تحت 900px) -->
+    <nav class="bottom-nav" aria-label="التنقل السفلي">
+      <button type="button" class="nav-item is-active" data-nav="home" aria-current="page">
+        <span class="nav-item__pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        </span>
+        <span class="nav-item__label">الرئيسية</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="quran">
+        <span class="nav-item__pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
+        </span>
+        <span class="nav-item__label">القرآن</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="azkar">
+        <span class="nav-item__pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+        </span>
+        <span class="nav-item__label">الأذكار</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="hadith">
+        <span class="nav-item__pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2-1-1V6a2 2 0 0 1 2-2zM9 8h7M9 12h7"/></svg>
+        </span>
+        <span class="nav-item__label">الأحاديث</span>
+      </button>
+
+      <button type="button" class="nav-item" data-nav="more">
+        <span class="nav-item__pill" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>
+        </span>
+        <span class="nav-item__label">المزيد</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ورقة سفلية لإجراءات الآية والتفسير -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="bottom-sheet__handle" aria-hidden="true"></div>
+      <div class="bottom-sheet__head">
+        <h2 class="bottom-sheet__title" id="sheet-title">إجراءات الآية</h2>
+        <button type="button" class="icon-btn" id="btn-sheet-close" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="bottom-sheet__body" id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- تنبيه عائم خفيف -->
+  <div class="toast" id="app-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./prayer.js?v=7" defer></script>
+  <script src="./analytics.js?v=7" defer></script>
+  <script src="./app.js?v=7" defer></script>
 </body>
 </html>

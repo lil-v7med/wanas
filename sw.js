@@ -1,21 +1,16 @@
 /* ونس — service worker: offline shell + content cache (network-first للكود والصفحة) */
-const VERSION = 'wanas-v6';
+const VERSION = 'wanas-v7';
 const SHELL = [
   './',
   'index.html',
-  'app.css',
-  'core.js',
+  'styles.css',
+  'app.js',
   'prayer.js',
-  'quran.js',
-  'azkar.js',
-  'home.js',
-  'prayer-view.js',
-  'more.js',
   'analytics.js',
-  'boot.js',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',
+  'icon-maskable-512.png',
   'apple-touch-icon.png',
   'amiri-amiri-400.woff2',
   'amiri-amiri-700.woff2',
