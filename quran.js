@@ -238,6 +238,7 @@ function playAyah(s, a) {
   AUDIO.s = s; AUDIO.a = a;
   AUDIO.el.src = ayahUrl(s, a);
   AUDIO.el.play().catch(() => toast('تعذّر تشغيل التلاوة'));
+  if (typeof gaEvent === 'function') gaEvent('play_recitation', { surah: Number(s) || 0, ayah: Number(a) || 0 });
   state.lastRead = { s, a, ts: Date.now() }; save();
   renderPlayer();
 }
