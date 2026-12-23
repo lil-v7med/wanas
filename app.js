@@ -130,6 +130,19 @@ async function getData(name) {
   return DATA[name];
 }
 
+let TAFSIR = null;
+let tafsirPromise = null;
+async function getTafsir() {
+  if (TAFSIR) return TAFSIR;
+  if (!tafsirPromise) {
+    tafsirPromise = fetch('tafsir.json', { cache: 'force-cache' })
+      .then((r) => { if (!r.ok) throw new Error('tafsir ' + r.status); return r.json(); })
+      .then((d) => { TAFSIR = d; return d; })
+      .catch(() => { tafsirPromise = null; return null; });
+  }
+  return tafsirPromise;
+}
+
 async function loadAllData() {
   const names = ['quran', 'azkar', 'duas', 'hadith', 'names', 'nawawi'];
   await Promise.all(names.map((n) => getData(n).catch(() => null)));
@@ -169,7 +182,8 @@ function ensureAudio() {
   el.addEventListener('error', () => {
     AUDIO.playing = false;
     renderPlayer();
-    toast('تعذّر تشغيل التلاوة — تحتاج اتصالًا بالإنترنت');
+    const recName = (RECITERS.find((r) => r.id === state.settings.reciter) || RECITERS[0]).name;
+    toast(`تعذّر تشغيل تلاوة ${recName} — تحقّق من الاتصال`);
   });
   AUDIO.el = el;
   return el;
@@ -446,7 +460,10 @@ function renderSura(arg, params) {
   showScreen('reader', 'quran');
   $('#reader-sura-name').textContent = `سورة ${sura.name}`;
   $('#reader-sura-sub').textContent = `${sura.type} · ${AR(sura.ayahs.length)} آية`;
-  $('#reader-basmala').hidden = (n === 1 || n === 9);
+  const basmalaEl = $('#reader-basmala');
+  const basmalaText = (q.suras[0].ayahs[0].t || '').trim() || 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+  basmalaEl.textContent = basmalaText;
+  basmalaEl.hidden = (n === 1 || n === 9);
   $('#btn-reader-bookmark').classList.toggle('is-bookmarked', state.bookmarks.some((b) => b.s === n));
   $('#btn-prev-sura').disabled = n <= 1;
   $('#btn-next-sura').disabled = n >= q.suras.length;
@@ -474,8 +491,9 @@ function renderSura(arg, params) {
   }
 }
 
-function openAyahSheet(s, a, text, tafsir) {
+function openAyahSheet(s, a, text, fallbackTafsir) {
   const marked = state.bookmarks.some((b) => b.s === s && b.a === a);
+  const inline = (fallbackTafsir && fallbackTafsir.trim().length > 10) ? fallbackTafsir : '';
   openSheet(ayahLabel(s, a), `
     <p class="quran-snippet">﴿${esc(text)}﴾</p>
     <div class="prayer-card__actions">
@@ -486,8 +504,16 @@ function openAyahSheet(s, a, text, tafsir) {
     </div>
     <div class="card">
       <strong class="caption-text">التفسير الميسر</strong>
-      <p style="margin:6px 0 0;font-size:15px;line-height:1.9">${esc(tafsir || 'لا يتوفر تفسير لهذه الآية.')}</p>
+      <p id="sheet-tafsir" style="margin:6px 0 0;font-size:15px;line-height:1.9">${esc(inline || 'جارٍ تحميل التفسير…')}</p>
     </div>`);
+  if (!inline) {
+    getTafsir().then((t) => {
+      const el = $('#sheet-tafsir');
+      if (!el) return;
+      const fromFile = t && t.suras && t.suras[s - 1] && t.suras[s - 1][a - 1];
+      el.textContent = (fromFile && fromFile.trim()) || 'تعذّر تحميل التفسير الآن — يحتاج اتصالًا بالإنترنت أول مرة فقط.';
+    });
+  }
   $('#sheet-play').onclick = () => { closeSheet(); playAyah(s, a); };
   $('#sheet-bookmark').onclick = () => { toggleBookmark(s, a); closeSheet(); };
   $('#sheet-copy').onclick = async () => {
@@ -858,6 +884,28 @@ function cityPicker() {
   });
 }
 
+function reciterPicker() {
+  openSheet('اختيار القارئ', `
+    <div class="sheet-list">
+      ${RECITERS.map((r) => `
+        <button type="button" class="sheet-row ${r.id === state.settings.reciter ? 'is-selected' : ''}" data-reciter="${r.id}">
+          <span>${esc(r.name)}</span>
+          <span class="caption-text">${r.id === state.settings.reciter ? 'مختار' : 'اختيار'}</span>
+        </button>`).join('')}
+    </div>`);
+  $('#sheet-body').onclick = (e) => {
+    const btn = e.target.closest('[data-reciter]');
+    if (!btn) return;
+    state.settings.reciter = btn.dataset.reciter;
+    save(true);
+    closeSheet();
+    const name = (RECITERS.find((r) => r.id === state.settings.reciter) || RECITERS[0]).name;
+    if (AUDIO.s) playAyah(AUDIO.s, AUDIO.a);
+    else { renderPlayer(); toast(`القارئ: ${name}`); }
+    if (state.currentScreen === 'feature') renderFeature('settings');
+  };
+}
+
 function methodPicker() {
   openSheet('طريقة حساب المواقيت', `
     <div class="sheet-list">
@@ -1059,7 +1107,9 @@ const EXTRA_FEATURES = {
     if (reciterSel) reciterSel.onchange = (e) => {
       state.settings.reciter = e.target.value;
       save(true);
-      toast('تم تغيير القارئ');
+      const name = (RECITERS.find((r) => r.id === state.settings.reciter) || RECITERS[0]).name;
+      toast(`القارئ: ${name}`);
+      if (AUDIO.s) playAyah(AUDIO.s, AUDIO.a);
     };
     const restoreFile = $('#restore-file', body);
     if (restoreFile) restoreFile.onchange = (e) => importBackup(e.target.files[0]);
@@ -1398,14 +1448,7 @@ function bindEvents() {
   const playerClose = $('#btn-player-close');
   if (playerClose) playerClose.onclick = closeAudioPlayer;
   const cycleReciter = $('#btn-cycle-reciter');
-  if (cycleReciter) cycleReciter.onclick = () => {
-    const i = RECITERS.findIndex((r) => r.id === state.settings.reciter);
-    state.settings.reciter = RECITERS[(i + 1) % RECITERS.length].id;
-    save(true);
-    toast(`القارئ: ${RECITERS[(i + 1) % RECITERS.length].name}`);
-    if (AUDIO.s) playAyah(AUDIO.s, AUDIO.a);
-    else renderPlayer();
-  };
+  if (cycleReciter) cycleReciter.onclick = reciterPicker;
 
   const featureBack = $('#btn-feature-back');
   if (featureBack) featureBack.onclick = () => { location.hash = '#/more'; };

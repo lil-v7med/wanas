@@ -1,5 +1,5 @@
 /* ونس — service worker: offline shell + content cache (network-first للكود والصفحة) */
-const VERSION = 'wanas-v7';
+const VERSION = 'wanas-v8';
 const SHELL = [
   './',
   'index.html',
@@ -21,6 +21,7 @@ const SHELL = [
   'duas.json',
   'names.json',
   'nawawi.json',
+  'tafsir.json',
 ];
 
 /* الملفات التي يجب أن تُقرأ من الشبكة أولًا حتى يصل أي تحديث فورًا */
