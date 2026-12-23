@@ -180,6 +180,7 @@ function route() {
   if (render) render(view, arg);
   else view.innerHTML = `<div class="card">الصفحة غير موجودة. <a href="#/">الرجوع للرئيسية</a></div>`;
   view.focus({ preventScroll: true });
+  if (typeof gaScreen === 'function') gaScreen(seg, arg);
 }
 window.addEventListener('hashchange', route);
 
